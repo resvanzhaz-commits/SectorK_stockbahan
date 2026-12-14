@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CafeStock | Dashboard Inventory</title>
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="app">
+<aside class="side"><div class="brand">☕ CafeStock<small>Inventory management</small></div><nav class="nav"><button class="active" data-go="overview">▦ Dashboard</button><button data-go="inventory">▤ Data Stok</button><button data-go="history">↻ Riwayat Transaksi</button></nav><footer>Versi 1.0 · Data tersimpan di browser ini</footer></aside>
+<main class="main" id="overview">
+<header class="top"><div><div class="muted">OVERVIEW / INVENTORY</div><h1>Dashboard Inventory</h1></div><button class="btn primary" id="add">＋ Transaksi Baru</button></header>
+<section class="stats">
+<div class="card"><div class="muted">Total jenis bahan</div><strong id="count">19</strong><small class="muted">Item terdaftar</small></div>
+<div class="card"><div class="muted">Total stok tersedia</div><strong id="total">0</strong><small class="muted">Akumulasi kuantitas</small></div>
+<div class="card"><div class="muted">Stok menipis</div><strong id="low">0</strong><small class="muted">Perlu diperhatikan</small></div>
+<div class="card"><div class="muted">Stok habis</div><strong id="out">0</strong><small class="muted">Segera restock</small></div></section>
+<section class="content"><article class="panel"><div class="panel-head"><h2>Ringkasan Stok</h2><span class="muted">Status inventory</span></div><div class="panel-body"><canvas id="chart" class="chart"></canvas></div></article>
+<article class="panel"><div class="panel-head"><h2>Perlu Perhatian</h2></div><div class="panel-body alerts" id="alerts"></div></article></section>
+<section class="panel" id="inventory"><div class="panel-head"><div><h2>Daftar Inventory</h2><div class="muted">Stok dihitung otomatis dari transaksi masuk dan keluar</div></div><div class="tools"><button class="btn primary" id="addItem">＋ Bahan Baru</button><input id="search" placeholder="Cari bahan..."><select id="filter"><option value="all">Semua status</option><option value="ok">Aman</option><option value="low">Menipis</option><option value="out">Habis</option></select><button class="btn light" id="export">↓ CSV</button></div></div><div class="scroll"><table><thead><tr><th>NAMA BAHAN</th><th>STOK AKHIR</th><th>MINIMUM</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel" id="history" style="margin-top:17px"><div class="panel-head"><h2>Riwayat Transaksi</h2><button class="mini" id="clear">Hapus riwayat</button></div><div class="panel-body history" id="logs"></div></section>
+</main></div>
+<div class="modal-bg" id="bg"><div class="modal"><div class="modal-head"><h3>Tambah Transaksi</h3><button class="close" id="x">×</button></div><form id="form"><div class="form">
+<div class="field"><label>Jenis transaksi</label><select id="type"><option value="in">Stok masuk (+)</option><option value="out">Stok keluar (−)</option></select></div>
+<div class="field"><label>Nama bahan</label><select id="item"></select></div>
+<div class="field"><label>Jumlah</label><input id="qty" type="number" min=".01" step=".01" required placeholder="Contoh: 2"></div>
+<div class="field"><label>Satuan</label><input id="unit" placeholder="botol, gram, pcs, ml"></div>
+<div class="field"><label>Keterangan</label><input id="note" placeholder="Restock supplier / pemakaian menu"></div>
+</div><div class="modal-foot"><button type="button" class="btn light" id="cancel">Batal</button><button class="btn primary">Simpan</button></div></form></div></div>
+<div class="modal-bg" id="itemBg"><div class="modal"><div class="modal-head"><h3>Tambah Bahan Baru</h3><button class="close" id="itemX">×</button></div><form id="addItemForm"><div class="form">
+<div class="field"><label>Nama bahan</label><input id="newName" required maxlength="60" placeholder="Contoh: Sirup Caramel"></div>
+<div class="field"><label>Satuan</label><input id="newUnit" placeholder="botol, gram, pcs, ml"></div>
+<div class="field"><label>Stok awal</label><input id="newInitial" type="number" min="0" step="0.01" value="0" required></div>
+<div class="field"><label>Batas minimum stok</label><input id="newMin" type="number" min="0" step="0.01" value="0" required></div>
+</div><div class="modal-foot"><button type="button" class="btn light" id="itemCancel">Batal</button><button class="btn primary">Simpan Bahan</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script></body></html>
